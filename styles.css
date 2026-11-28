@@ -153,6 +153,17 @@ h2 + .rule{background:var(--blue-deep)}
 .card .maplink:hover{border-bottom-color:currentColor}
 .soon{display:inline-block;margin-top:.9rem;font-family:var(--body);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
 
+/* Travel: four cards in a row on wide screens, 2x2 on tablets */
+#travel .wrap{max-width:1150px}
+#travel .lead{max-width:620px}
+.travel-grid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.travel-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.travel-grid{grid-template-columns:1fr}}
+.card .stay{margin:.2rem 0 .7rem;line-height:1.35}
+.card .stay a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(111,136,166,.5);font-size:1.12rem}
+.card .stay a:hover{border-bottom-color:currentColor}
+.card .stay span{display:block;margin-top:.3rem;font-family:var(--body);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+
 /* Schedule timeline */
 .timeline{list-style:none;position:relative;max-width:760px;margin:3rem auto 0;padding:0}
 /* connector runs from each flower to the next one only */
@@ -268,10 +279,10 @@ footer small{display:block;margin-top:.5rem;font-family:var(--body);font-weight:
   .flora{color:#3e526a}
   .pat-forget::before,.pat-leaves::before{opacity:.35}
 
-  /* watercolors are painted on white paper: show them as paper cards */
-  .venue-fig{background:#fff;border-radius:10px;padding:1rem 1rem 1.1rem;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-  .venue-fig figcaption{color:#3f5470}
-  .venue-fig figcaption span{color:#6f88a6}
+  /* watercolors are painted on white paper: show them as equal white tiles, captions below */
+  .venue-fig img{border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .venue-fig figcaption{color:var(--d-text);margin-top:1rem}
+  .venue-fig figcaption span{color:var(--d-accent)}
 
   /* blue line-art locket: lighten it for contrast */
   .locket{filter:brightness(1.55)}
