@@ -294,3 +294,24 @@ footer small{display:block;margin-top:.5rem;font-family:var(--body);font-weight:
 
   .to-top{border-color:rgba(255,255,255,.5);box-shadow:0 4px 14px rgba(0,0,0,.45)}
 }
+
+/* ================= Soft gradients so sections blend into each other ================= */
+/* blue bands: a touch lighter at the top, a touch deeper at the bottom */
+.blue,.names,footer{background-image:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 45%,rgba(40,60,90,.10) 100%)}
+/* white sections fade into pale blue at their edges */
+#venue,#registry,#todo{background-image:linear-gradient(180deg,var(--blue-mist) 0,#fff 160px,#fff calc(100% - 160px),var(--blue-mist) 100%)}
+/* pale sections: slightly deeper at the top, lighter at the bottom */
+#rsvp,#travel,#faq{background-image:linear-gradient(180deg,var(--blue-mist) 0%,#e6edf5 50%,var(--blue-mist) 100%)}
+/* cards: barely-there wash so they don't look pasted on */
+.card{background-image:linear-gradient(180deg,#fff 0%,#f7f9fc 100%)}
+.blue .card{background-image:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.08) 100%)}
+header.top{background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
+
+@media (prefers-color-scheme:dark){
+  .blue,.names,footer{background-image:linear-gradient(180deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,.14) 100%)}
+  #venue,#registry,#todo{background-image:linear-gradient(180deg,var(--d-mist) 0,var(--d-bg) 160px,var(--d-bg) calc(100% - 160px),var(--d-mist) 100%)}
+  #rsvp,#travel,#faq{background-image:linear-gradient(180deg,var(--d-mist) 0%,#1c2634 50%,var(--d-mist) 100%)}
+  .card{background-image:linear-gradient(180deg,#202b38 0%,var(--d-card) 100%)}
+  .blue .card{background-image:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.03) 100%)}
+  header.top{background-image:none}
+}
